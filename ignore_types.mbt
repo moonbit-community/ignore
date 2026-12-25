@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq)
 pub struct IgnoreRule {
   raw : String
   pattern : String
@@ -7,19 +8,21 @@ pub struct IgnoreRule {
   anchored : Bool
   has_slash : Bool
   segments : Array[String]
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct MatchResult {
   ignored : Bool
   unignored : Bool
   rule : IgnoreRule?
-} derive(Debug, Eq)
+}
 
 ///|
+#derive(Debug, Eq)
 pub struct IgnoreOptions {
   allow_relative_paths : Bool
-} derive(Debug, Eq)
+}
 
 ///|
 pub struct Ignore {
