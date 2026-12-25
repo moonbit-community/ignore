@@ -2,7 +2,7 @@
 fn normalize_path(pathname : String) -> String {
   let buf = StringBuilder(size_hint=pathname.length())
   for i in 0..<pathname.length() {
-    let ch = pathname.code_unit_at(i)
+    let ch = pathname[i]
     if ch == '\\'.to_int().to_uint16() {
       buf.write_char('/')
     } else {
@@ -31,7 +31,7 @@ fn path_to_segments(pathname : String) -> Array[String] {
 
   let mut start = 0
   for i in 0..<text.length() {
-    if text.code_unit_at(i) == '/'.to_int().to_uint16() {
+    if text[i] == '/'.to_int().to_uint16() {
       if i > start {
         segments.push(text[start:i].to_owned())
       }
@@ -45,7 +45,11 @@ fn path_to_segments(pathname : String) -> Array[String] {
 }
 
 ///|
-fn join_segments(segments : Array[String], start : Int, end_ : Int) -> String {
+fn join_segments(
+  segments : Array[String],
+  start : Int32,
+  end_ : Int32,
+) -> String {
   if start >= end_ {
     return ""
   }
@@ -62,8 +66,7 @@ fn join_segments(segments : Array[String], start : Int, end_ : Int) -> String {
 
 ///|
 fn ends_with_slash(text : String) -> Bool {
-  !text.is_empty() &&
-  text.code_unit_at(text.length() - 1) == '/'.to_int().to_uint16()
+  !text.is_empty() && text[text.length() - 1] == '/'.to_int().to_uint16()
 }
 
 ///|

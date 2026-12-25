@@ -24,20 +24,20 @@ fn eval_rules(
     }
   }
 
-  { ignored, unignored, rule: matched_rule }
+  { ignored, unignored, rule: matched_rule, }
 }
 
 ///|
 pub fn Ignore::match_path(self : Ignore, pathname : String) -> MatchResult {
   let path = normalize_path(pathname)
   if self.strict_path_check && !is_path_valid(path) {
-    return { ignored: false, unignored: false, rule: None }
+    return { ignored: false, unignored: false, rule: None, }
   }
 
   let is_dir = ends_with_slash(path)
   let path_segments = path_to_segments(path)
   if path_segments.is_empty() {
-    return { ignored: false, unignored: false, rule: None }
+    return { ignored: false, unignored: false, rule: None, }
   }
 
   if path_segments.length() > 1 {
@@ -60,7 +60,7 @@ pub fn Ignore::match_path(self : Ignore, pathname : String) -> MatchResult {
 pub fn Ignore::check_ignore(self : Ignore, pathname : String) -> MatchResult {
   let path = normalize_path(pathname)
   if self.strict_path_check && !is_path_valid(path) {
-    return { ignored: false, unignored: false, rule: None }
+    return { ignored: false, unignored: false, rule: None, }
   }
 
   if !ends_with_slash(path) {
@@ -69,7 +69,7 @@ pub fn Ignore::check_ignore(self : Ignore, pathname : String) -> MatchResult {
 
   let path_segments = path_to_segments(path)
   if path_segments.is_empty() {
-    return { ignored: false, unignored: false, rule: None }
+    return { ignored: false, unignored: false, rule: None, }
   }
 
   if path_segments.length() > 1 {

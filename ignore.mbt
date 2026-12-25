@@ -1,6 +1,6 @@
 ///|
 pub fn IgnoreOptions::IgnoreOptions(
-  allow_relative_paths? : Bool = false,
+  allow_relative_paths~ : Bool = false,
 ) -> IgnoreOptions {
   { allow_relative_paths, }
 }
@@ -11,8 +11,8 @@ pub impl Default for IgnoreOptions with fn default() {
 }
 
 ///|
-pub fn Ignore::Ignore(options? : IgnoreOptions = Default::default()) -> Ignore {
-  { rules: [], strict_path_check: !options.allow_relative_paths }
+pub fn Ignore::Ignore(options~ : IgnoreOptions = Default::default()) -> Ignore {
+  { rules: [], strict_path_check: !options.allow_relative_paths, }
 }
 
 ///|

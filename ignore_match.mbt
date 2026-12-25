@@ -51,9 +51,9 @@ fn match_rule(
 ///|
 fn match_segments(
   pattern_segments : Array[String],
-  pi : Int,
+  pi : Int32,
   path_segments : Array[String],
-  si : Int,
+  si : Int32,
   require_full : Bool,
   allow_empty_last_star : Bool,
 ) -> Bool {
@@ -114,15 +114,15 @@ fn match_segment_pattern(pattern : String, input : String) -> Bool {
 ///|
 fn match_pattern_chars(
   pattern : String,
-  pi : Int,
+  pi : Int32,
   input : String,
-  si : Int,
+  si : Int32,
 ) -> Bool {
   if pi >= pattern.length() {
     return si >= input.length()
   }
 
-  let pch = pattern.code_unit_at(pi)
+  let pch = pattern[pi]
 
   if pch == '\\'.to_int().to_uint16() {
     let next = pi + 1
@@ -130,7 +130,7 @@ fn match_pattern_chars(
       if si >= input.length() {
         return false
       }
-      if input.code_unit_at(si) != '\\'.to_int().to_uint16() {
+      if input[si] != '\\'.to_int().to_uint16() {
         return false
       }
       return match_pattern_chars(pattern, pi + 1, input, si + 1)
@@ -139,7 +139,7 @@ fn match_pattern_chars(
     if si >= input.length() {
       return false
     }
-    if input.code_unit_at(si) != pattern.code_unit_at(next) {
+    if input[si] != pattern[next] {
       return false
     }
     return match_pattern_chars(pattern, next + 1, input, si + 1)
@@ -147,8 +147,7 @@ fn match_pattern_chars(
 
   if pch == '*'.to_int().to_uint16() {
     let mut next = pi
-    while next < pattern.length() &&
-          pattern.code_unit_at(next) == '*'.to_int().to_uint16() {
+    while next < pattern.length() && pattern[next] == '*'.to_int().to_uint16() {
       next = next + 1
     }
     if next >= pattern.length() {
@@ -184,7 +183,7 @@ fn match_pattern_chars(
 
     let mut negate = false
     if idx < pattern.length() {
-      let first = pattern.code_unit_at(idx)
+      let first = pattern[idx]
       if first == '!'.to_int().to_uint16() || first == '^'.to_int().to_uint16() {
         negate = true
         idx = idx + 1
@@ -194,7 +193,7 @@ fn match_pattern_chars(
     let class_start = idx
     let mut close = -1
     while idx < pattern.length() {
-      let ch = pattern.code_unit_at(idx)
+      let ch = pattern[idx]
       if ch == '\\'.to_int().to_uint16() && idx + 1 < pattern.length() {
         idx = idx + 2
         continue
@@ -213,23 +212,23 @@ fn match_pattern_chars(
       return false
     }
 
-    let target = input.code_unit_at(si)
+    let target = input[si]
     let mut matched = false
     let mut k = class_start
     while k < close {
-      let mut c1 = pattern.code_unit_at(k)
+      let mut c1 = pattern[k]
       if c1 == '\\'.to_int().to_uint16() && k + 1 < close {
-        c1 = pattern.code_unit_at(k + 1)
+        c1 = pattern[k + 1]
         k = k + 2
       } else {
         k = k + 1
       }
 
-      if k < close - 1 && pattern.code_unit_at(k) == '-'.to_int().to_uint16() {
+      if k < close - 1 && pattern[k] == '-'.to_int().to_uint16() {
         let c2_idx = k + 1
-        let mut c2 = pattern.code_unit_at(c2_idx)
+        let mut c2 = pattern[c2_idx]
         if c2 == '\\'.to_int().to_uint16() && c2_idx + 1 < close {
-          c2 = pattern.code_unit_at(c2_idx + 1)
+          c2 = pattern[c2_idx + 1]
           k = c2_idx + 2
         } else {
           k = c2_idx + 1
@@ -256,7 +255,7 @@ fn match_pattern_chars(
     return false
   }
 
-  if pch != input.code_unit_at(si) {
+  if pch != input[si] {
     return false
   }
 
